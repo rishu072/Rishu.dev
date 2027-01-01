@@ -5,6 +5,45 @@ import { useInView } from "framer-motion"
 import { profile, labels } from "./content"
 import { Mark, Icon } from "./icons"
 
+export function Decode({ children }: { children: string }) {
+  const [text, setText] = useState("")
+  const timer = useRef(0)
+  useEffect(() => () => window.clearInterval(timer.current), [])
+  function animate() {
+    if (document.documentElement.dataset.motion !== "on") return
+    window.clearInterval(timer.current)
+    const symbols = "01<>+=#/"
+    let frame = 0
+    const tick = () => {
+      if (++frame >= 10 || document.documentElement.dataset.motion !== "on") {
+        window.clearInterval(timer.current)
+        setText("")
+        return
+      }
+      const end = Math.floor(children.length * frame / 10)
+      setText(Array.from(children, (c, i) => i < end || c === " " ? c : symbols[(frame * 3 + i * 5) % symbols.length]).join(""))
+    }
+    tick()
+    timer.current = window.setInterval(tick, 39)
+  }
+  return <span className="decode" onPointerEnter={animate}>
+    <span style={{ opacity: text ? 0 : 1 }}>{children}</span>
+    {text && <span aria-hidden="true">{text}</span>}
+  </span>
+}
+
+export function Scene({ name, children }: { name: string, children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const visible = useInView(ref)
+  return <div className={name} ref={ref} data-playing={visible} onPointerMove={name === "portrait" ? e => {
+    if (e.pointerType !== "mouse" || document.documentElement.dataset.motion !== "on") return
+    const box = e.currentTarget.getBoundingClientRect()
+    const x = (e.clientX - box.left) * 1320 / box.width
+    const y = (e.clientY - box.top) * 1280 / box.height
+    e.currentTarget.style.setProperty("--spot", `translate(${x}px, ${y}px)`)
+  } : undefined}>{children}</div>
+}
+
 export function Reveal({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
   const visible = useInView(ref, { once: true, margin: "0px 0px -4% 0px" })
@@ -19,6 +58,7 @@ export function Header() {
 
   function motion(value: boolean) {
     setReduced(value)
+    if (value) delete document.documentElement.dataset.intro
     document.documentElement.dataset.motion = value ? "off" : "on"
   }
 
@@ -65,11 +105,11 @@ export function Header() {
         }}>
           {[10,18,12,20,9].map(h => <i key={h} style={{height: h}} />)}
         </button>
-        <a className="button resume" href={profile.resume} download={profile.resume.slice(1)}><Icon name="resume" size={17}/>{labels.resume}</a>
+        <a className="button resume" href={profile.resume} download={profile.resume.slice(1)}><Icon name="resume" size={17}/><Decode>{labels.resume}</Decode></a>
         <button ref={menu} className="menu" aria-expanded={open} aria-label={labels.menu} aria-controls="nav" onClick={() => setOpen(!open)}><Icon name={open ? "close" : "menu"} size={24}/></button>
       </div>
       <nav id="nav" data-open={open}>
-        {profile.navigation.map(label => <a key={label} href={"#" + label.toLowerCase()} aria-current={active === label.toLowerCase() ? "location" : undefined} onClick={() => setOpen(false)}>{label}</a>)}
+        {profile.navigation.map(label => <a key={label} href={"#" + label.toLowerCase()} aria-current={active === label.toLowerCase() ? "location" : undefined} onClick={() => setOpen(false)}><Decode>{label}</Decode></a>)}
       </nav>
     </div>
   </header>

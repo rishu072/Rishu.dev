@@ -2,7 +2,8 @@ import { profile as p, labels as t, socials } from "./content"
 import { Icon, Mark } from "./icons"
 import { Portrait } from "./portrait"
 import { ProjectArt } from "./art"
-import { Header, CopyEmail, Reveal } from "./interactive"
+import { Header, CopyEmail, Reveal, Decode } from "./interactive"
+import { Wave } from "./wave"
 
 const external = { target: "_blank", rel: "noopener noreferrer" }
 
@@ -10,12 +11,12 @@ function Hero() {
   return <section id="home" className="wrap hero">
     <div className="intro">
       <div className="eyebrow flex items-center gap-2"><Icon name="terminal" size={22} />{p.greeting}</div>
-      <h1>{p.name}<span>.</span></h1>
+      <h1><span className="name">{p.name}<span>.</span></span></h1>
       <p className="headline">{p.headline[0]} <span>{p.headline[1]}</span></p>
       <p className="aim">{p.aim}</p>
       <div className="flex gap-3 sm:gap-4">
-        <a href="#work" className="button primary"><Icon name="work" size={18}/>{t.work}</a>
-        <a href="#contact" className="button"><Icon name="mail" size={19}/>{t.contact}</a>
+        <a href="#work" className="button primary"><Icon name="work" size={18}/><Decode>{t.work}</Decode></a>
+        <a href="#contact" className="button"><Icon name="mail" size={19}/><Decode>{t.contact}</Decode></a>
       </div>
     </div>
     <Portrait />
@@ -36,6 +37,7 @@ function About() {
           <Icon name="education" size={26}/>
           <div>{p.education.map(line => <p key={line}>{line}</p>)}</div>
         </div>
+        <Wave />
       </div>
       <div className="story">{p.about.map(line => <p key={line}>{line}</p>)}</div>
     </div>
@@ -49,7 +51,7 @@ function ProjectLink({ url }: { url: string }) {
 
 function Work() {
   return <section id="work" className="wrap block-section">
-    <h2>{t.projects}<span>.</span></h2>
+    <Reveal><h2>{t.projects}<span>.</span></h2></Reveal>
     <div className="projects grid md:grid-cols-2 gap-7">
       {p.projects.map(item => <Reveal key={item.name}>
         <article className="project flex flex-col h-full">

@@ -13,7 +13,8 @@ export const metadata: Metadata = {
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" className={`${geist.variable} ${mono.variable}`}>
+  return <html lang="en" className={`${geist.variable} ${mono.variable}`} suppressHydrationWarning>
+    <head><script dangerouslySetInnerHTML={{ __html: `try{const m=localStorage.getItem("motion");if(m==="on"||(!m&&!matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.dataset.intro="on"}catch{}` }}/></head>
     <body>{children}</body>
   </html>
 }

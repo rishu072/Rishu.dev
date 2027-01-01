@@ -21,7 +21,7 @@ svg { flex-shrink: 0; }
 .skip:focus { top: 10px; }
 header { position: sticky; top: 0; z-index: 20; background: #090b0de8; backdrop-filter: blur(20px); border-bottom: 1px solid #ffffff12; }
 .nav { height: calc(var(--nav) - 1px); }
-.mark, .eyebrow, h1 span, h2 span, .headline span, .location svg, .education svg, .skill-grid svg, .more svg, .address { color: var(--mint); }
+.mark, .eyebrow, .name span, h2 span, .headline span, .location svg, .education svg, .skill-grid svg, .more svg, .address { color: var(--mint); }
 .mark svg { width: 44px; }
 .actions { gap: .85rem; }
 .nav button { display: flex; align-items: center; justify-content: center; width: 36px; height: 42px; }
@@ -179,14 +179,74 @@ h3 { font-size: clamp(1.45rem, 2.2vw, 2.1rem); font-weight: 610; letter-spacing:
 .copy span { position: absolute; right: 0; top: 100%; font-size: .85rem; color: var(--ink); white-space: nowrap; }
 footer { padding: 1.8rem 0; margin-top: clamp(5rem, 10vw, 9rem); border-top: 1px solid var(--line); color: var(--muted); font-size: .94rem; }
 footer .mark svg { width: 38px; }
-@keyframes in-view { from { opacity: .16; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+.decode { display: inline-grid; position: relative; }
+.decode [aria-hidden] { position: absolute; inset: 0; overflow: hidden; white-space: pre; font-family: var(--mono), monospace; }
+.wave { width: min(100%, 460px); margin: 2.6rem 0 0 -2%; }
+.name { display: block; }
+.develop, .comet { display: none; }
+.spot { opacity: 0; transform: var(--spot, translate(-500px, -500px)); transition: opacity .35s; }
+.disc, .orbit { transform-origin: 668px 608px; }
+.bar { transform-origin: 320px 150px; }
+@media (max-width: 767px) {
+  .wave { width: min(100%, 390px); margin: 1.3rem auto -1rem; }
+}
+@keyframes in-view { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes unveil {
+  from { clip-path: inset(-10% -10% 100%); transform: translateY(65%); filter: blur(9px); }
+  to { clip-path: inset(-10% -10% -20%); transform: translateY(0); filter: blur(0); }
+}
+@keyframes bloom { from { transform: scale(.1); opacity: 0; } }
+@keyframes orbit { to { transform: rotate(1turn); } }
+@keyframes scan { to { transform: translateY(2150px); } }
+@keyframes comet { to { stroke-dashoffset: -50; } }
+@keyframes signal { to { stroke-dashoffset: -304; } }
+@keyframes route { to { stroke-dashoffset: -75; } }
+@keyframes plane { 50% { transform: translate(9px,-8px); } }
+@keyframes verify { 0%, 12% { stroke-dashoffset: 1; } 32%, 87% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+@keyframes speech { 0%, 100% { transform: scaleY(.44); } 28% { transform: scaleY(1.24); } 57% { transform: scaleY(.62); } 76% { transform: scaleY(1); } }
+@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes recede { to { translate: 0 12%; opacity: .15; } }
 @keyframes wheel { 0%, 100% { transform: translateY(0); } 55% { transform: translateY(8px); } }
 @keyframes equalizer { to { transform: scaleY(.36); } }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion=off]) { scroll-behavior: smooth; }
 }
+html { --ease-out: cubic-bezier(.18,.85,.25,1); }
+[data-intro=on] .intro > :not(h1), [data-intro=on] .hero-foot { animation: in-view .76s var(--ease-out) backwards; }
+[data-intro=on] .name { animation: unveil 1.04s .08s var(--ease-out) backwards; }
+[data-intro=on] .intro > .headline { animation-delay: .23s; }
+[data-intro=on] .intro > .aim { animation-delay: .32s; }
+[data-intro=on] .intro > :last-child { animation-delay: .41s; }
+[data-intro=on] .hero-foot { animation-delay: .54s; }
+[data-intro=on] .disc { animation: bloom 1.16s var(--ease-out) backwards; }
+[data-intro=on] .scan { animation: scan 2s .25s ease-in-out; }
 html[data-motion=on] { scroll-behavior: smooth; }
-[data-motion=on] .reveal { animation: in-view .68s cubic-bezier(.18,.9,.32,1); }
+[data-motion=on] .reveal { animation: in-view .72s var(--ease-out); }
+[data-motion=on] .reveal h2 { animation: unveil .9s var(--ease-out); }
+[data-motion=on] .reveal :is(.skill-grid, .timeline ol, .profiles) > * { animation: in-view .7s var(--ease-out) backwards; }
+[data-motion=on] .reveal :is(.skill-grid, .timeline ol, .profiles) > :nth-child(2) { animation-delay: .1s; }
+[data-motion=on] .reveal :is(.skill-grid, .timeline ol, .profiles) > :nth-child(3) { animation-delay: .2s; }
+[data-motion=on] .reveal :is(.skill-grid, .timeline ol) > :nth-child(4) { animation-delay: .3s; }
+[data-motion=on] .orbit { animation: orbit 32s linear infinite; }
+[data-motion=on] .orbit.reverse { animation: orbit 23s linear reverse infinite; }
+[data-motion=on] .comet { display: inline; animation: comet 6s linear infinite; }
+[data-motion=on] .develop { display: inline; }
+[data-motion=on] .signal { animation: signal 2.3s linear infinite; }
+[data-motion=on] .bar { animation: speech 1.68s ease-in-out infinite; }
+[data-motion=on] .plane { animation: plane 3.2s ease-in-out infinite; }
+[data-motion=on] .route { animation: route 1.8s linear infinite; }
+[data-motion=on] .verify { stroke-dasharray: 1; animation: verify 4.5s ease-in-out infinite; }
+[data-playing=false] * { animation-play-state: paused !important; }
+@media (hover: hover) and (pointer: fine) {
+  [data-motion=on] .portrait:hover .spot { opacity: .95; }
+  [data-motion=on] .project { transition: transform .45s var(--ease-out), border-color .4s; }
+  [data-motion=on] .project:is(:hover,:focus-within) { transform: translateY(-5px); border-color: #556962; }
+}
+@supports (animation-timeline: scroll()) {
+  [data-motion=on] header::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--mint); transform-origin: left; animation: progress linear both; animation-timeline: scroll(root); }
+  [data-motion=on] .hero { view-timeline: --intro; }
+  [data-motion=on] .portrait { animation: recede linear both; animation-timeline: --intro; animation-range: exit 5% exit 90%; }
+}
 [data-motion=on] .scroll i:before { animation: wheel 2.5s ease-in-out infinite; }
 [data-motion=on] .motion i { animation: equalizer 1.05s ease-in-out alternate infinite; }
 [data-motion=on] .motion i:nth-child(2n) { animation-delay: -.68s; }
