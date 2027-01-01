@@ -19,8 +19,8 @@ export const profile = {
   socials: [
     { name: "GitHub", handle: "rishu072", url: github, icon: "github" },
     { name: "LinkedIn", handle: "Rishu Rajan", url: "https://www.linkedin.com/in/rishu-rajan/", icon: "linkedin" },
-    { name: "LeetCode", handle: "RISHU_072", url: "https://leetcode.com/u/RISHU_072/", icon: "leetcode" },
-    { name: "Codeforces", handle: "rishu_072", url: "https://codeforces.com/profile/rishu_072", icon: "codeforces" }
+    { name: "LeetCode", handle: "RISHU072", url: "https://leetcode.com/u/RISHU072/", icon: "leetcode" },
+    { name: "Codeforces", handle: "RISHU_R72", url: "https://codeforces.com/profile/RISHU_R72", icon: "codeforces" }
   ],
   projects: [
     {
