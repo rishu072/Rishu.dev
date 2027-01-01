@@ -24,13 +24,13 @@ export const profile = {
   ],
   projects: [
     {
-      name: "AI-Agent-Framework",
+      name: "AI Career Copilot",
       art: "agent",
-      status: "In progress",
-      problem: "Each new agent needs a way to choose a tool, run it and use the result.",
-      solution: "I’m designing a reusable Python framework for that loop so I can try new agent ideas without rebuilding it each time.",
-      stack: ["Python"],
-      url: github + "/AI-Agent-Framework"
+      status: "Résumé analysis",
+      problem: "Job seekers often struggle to see which skills their résumé demonstrates and where it needs more detail.",
+      solution: "Upload a PDF or paste text to get feedback on skills, suggested edits and career paths. Saved reports make it easy to revisit earlier feedback.",
+      stack: ["Python", "Flask", "OpenAI", "SQLAlchemy"],
+      url: github + "/Career-Copilot"
     },
     {
       name: "DukaanSaathi AI",
@@ -51,19 +51,19 @@ export const profile = {
       url: github + "/TripBank-AI"
     },
     {
-      name: "Truth Guardian X",
+      name: "BrandGuard AI",
       art: "truth",
-      status: "Misinformation detection",
-      problem: "It’s easy to share a misleading claim before checking it.",
-      solution: "I’m using Django and Next.js to help readers flag potential misinformation for closer review before they share it.",
-      stack: ["Django", "Next.js"],
-      url: ""
+      status: "Content review",
+      problem: "Reviewers have to check a draft’s claims and terminology against scattered brand guidelines.",
+      solution: "BrandGuard flags passages for review and shows the approved sources behind each AI finding. A human reviewer decides what can be published.",
+      stack: ["React", "FastAPI", "MongoDB", "Gemini", "Qdrant"],
+      url: github + "/BrandGuard_AI"
     }
   ],
   more: [
-    { name: "NeuroAI", icon: "brain", url: "" },
-    { name: "GitHub Analytics Dashboard", icon: "chart", url: "" },
-    { name: "DSA Revision Tracker", icon: "list", url: "" }
+    { name: "Gesture-Controlled 3D Particles", icon: "brain", url: github + "/Interactive-3D-Particles" },
+    { name: "Food Delivery Time Prediction", icon: "chart", url: github + "/Food-Delivery-Time-Prediction" },
+    { name: "Credichain LoR", icon: "list", url: github + "/Credichain-LoR" }
   ],
   skills: [
     { name: "AI / ML", icon: "brain", items: ["Python", "NLP", "Deep learning", "RAG", "LangChain", "LangGraph"] },
@@ -72,8 +72,8 @@ export const profile = {
     { name: "DSA", icon: "code", items: ["Java", "Python", "Data structures", "Algorithms", "Competitive programming"] }
   ],
   journey: [
-    { date: "Now", title: "Building AI agents", detail: "I’m working on AI-Agent-Framework in Python and practising algorithms on LeetCode and Codeforces." },
-    { date: "Dec 2026", title: "Enterprise RAG System", detail: "I combined keyword search, embeddings and reranking to find relevant documents for answers." },
+    { date: "Now", title: "Learning to build AI agents", detail: "I’m exploring how agents choose tools and practising algorithms on LeetCode and Codeforces." },
+    { date: "Dec 2026", title: "Food Delivery Time Prediction", detail: "I used linear regression to estimate delivery times and logistic regression to flag orders likely to be delayed." },
     { date: "Mar 2026", title: "Founded VAHAM.store", detail: "I built and launched a Shopify fashion store, then worked on mobile layouts, performance and search visibility." },
     { date: "2024 – 2028", title: "Parul University", detail: "B.Tech in Computer Science and Engineering, specialising in AI and machine learning." }
   ],
