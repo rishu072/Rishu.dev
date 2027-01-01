@@ -4,7 +4,7 @@ export const profile = {
   name: "Rishu Rajan",
   greeting: "Hello, I’m",
   headline: ["AI/ML student. Full-stack builder.", "Solving real problems."],
-  aim: "My goal is to become an AI/ML engineer who turns AI into useful products for real people.",
+  aim: ["I’m an aspiring", "AI/ML engineer", "building tools that make everyday work easier."],
   location: "Vadodara, India",
   portrait: "/profile.webp",
   email: "rishurajan102030@gmail.com",

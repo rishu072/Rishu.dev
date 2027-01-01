@@ -13,7 +13,13 @@ function Hero() {
       <div className="eyebrow flex items-center gap-2"><Icon name="terminal" size={22} />{p.greeting}</div>
       <h1><span className="name">{p.name}<span>.</span></span></h1>
       <p className="headline">{p.headline[0]} <span>{p.headline[1]}</span></p>
-      <p className="aim">{p.aim}</p>
+      <p className="aim">
+        {p.aim[0]} <strong>{p.aim[1]}
+          <svg aria-hidden="true" viewBox="0 0 160 8" preserveAspectRatio="none">
+            <path d="M1 6Q64 -3 159 4Q72 2 1 7Z" fill="currentColor"/>
+          </svg>
+        </strong> {p.aim[2]}
+      </p>
       <div className="flex gap-3 sm:gap-4">
         <a href="#work" className="button primary"><Icon name="work" size={18}/><Decode>{t.work}</Decode></a>
         <a href="#contact" className="button"><Icon name="mail" size={19}/><Decode>{t.contact}</Decode></a>

@@ -8,7 +8,7 @@ const mono = localFont({ src: "../public/fonts/geist-mono-latin.woff2", weight: 
 
 export const metadata: Metadata = {
   title: `${profile.name} | ${profile.headline.join(" ")}`,
-  description: profile.aim,
+  description: profile.aim.join(" "),
   authors: [{ name: profile.name }]
 }
 
