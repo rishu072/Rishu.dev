@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { profile as p, labels as t, socials } from "./content"
 import { Icon, Mark } from "./icons"
 import { Portrait } from "./portrait"
@@ -43,7 +44,10 @@ function About() {
           <Icon name="education" size={26}/>
           <div>{p.education.map(line => <p key={line}>{line}</p>)}</div>
         </div>
-        <Wave />
+        <figure className="campus">
+          <Image {...p.campus} width={1057} height={345} />
+          <Wave />
+        </figure>
       </div>
       <div className="story">{p.about.map(line => <p key={line}>{line}</p>)}</div>
     </div>

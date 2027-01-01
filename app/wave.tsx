@@ -19,14 +19,14 @@ export function Wave() {
       if (moving && now - last < 32) return
       last = now
       const t = moving ? now / 1100 : 0
-      ctx.clearRect(0, 0, 900, 338)
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
       ctx.fillStyle = "#5af2bd"
       for (let i = 0; i < 54; i++) {
         const fade = Math.sin(Math.PI * i / 53)
         for (let j = 0; j < 17; j++) {
           const x = 450 + (i - 26.5) * (14 + j * .17)
-          const wave = 48 * Math.sin(i * .14 + t + j * .12) + 28 * Math.cos(i * .24 - t - j * .12)
-          const y = 80 + 11 * j + wave
+          const wave = 28 * Math.sin(i * .14 + t + j * .12) + 16 * Math.cos(i * .24 - t - j * .12)
+          const y = 48 + 7 * j + wave
           ctx.globalAlpha = fade * (.23 + j * .042)
           ctx.beginPath()
           ctx.arc(x, y, 1.4 + j * .1, 0, Math.PI * 2)
@@ -47,5 +47,5 @@ export function Wave() {
     }
   }, [visible])
 
-  return <canvas ref={ref} width="900" height="338" aria-hidden="true" className="wave" />
+  return <canvas ref={ref} width="900" height="212" aria-hidden="true" className="wave" />
 }

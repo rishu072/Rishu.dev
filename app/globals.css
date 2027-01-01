@@ -183,16 +183,23 @@ footer { padding: 1.8rem 0; margin-top: clamp(5rem, 10vw, 9rem); border-top: 1px
 footer .mark svg { width: 38px; }
 .decode { display: inline-grid; position: relative; }
 .decode [aria-hidden] { position: absolute; inset: 0; overflow: hidden; white-space: pre; font-family: var(--mono), monospace; }
-.wave { width: min(100%, 460px); margin: 2.6rem 0 0 -2%; }
+.campus { position: relative; overflow: hidden; width: min(100%, 520px); aspect-ratio: 2.35; margin-top: 1.8rem; border-radius: 1rem; }
+.campus img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.75); mask-image: linear-gradient(#000 45%, #000b 61%, transparent 90%); }
+.campus::before { content: ""; position: absolute; inset: 40% 0 0; background: radial-gradient(ellipse, #19db9b1f, transparent 70%); }
+.wave { position: absolute; bottom: 0; width: 100%; height: auto; }
 .name { display: block; }
 .develop, .comet { display: none; }
 .spot { opacity: 0; transform: var(--spot, translate(-500px, -500px)); transition: opacity .35s; }
 .disc, .orbit { transform-origin: 668px 608px; }
 .bar { transform-origin: 320px 150px; }
 @media (max-width: 767px) {
-  .wave { width: min(100%, 390px); margin: 1.3rem auto -1rem; }
+  .campus { margin: 1.3rem auto -.75rem; }
+}
+@media (max-width: 420px), (min-width: 768px) and (max-width: 1024px) {
+  .campus { aspect-ratio: 2; }
 }
 @keyframes in-view { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes campus-reveal { from { opacity: 0; transform: translateY(10%); } }
 @keyframes unveil {
   from { clip-path: inset(-10% -10% 100%); transform: translateY(65%); filter: blur(9px); }
   to { clip-path: inset(-10% -10% -20%); transform: translateY(0); filter: blur(0); }
@@ -226,6 +233,7 @@ html { --ease-out: cubic-bezier(.18,.85,.25,1); }
 html[data-motion=on] { scroll-behavior: smooth; }
 [data-motion=on] .reveal { animation: in-view .72s var(--ease-out); }
 [data-motion=on] .reveal h2 { animation: unveil .9s var(--ease-out); }
+[data-motion=on] .reveal .campus img { animation: campus-reveal 1.2s .22s var(--ease-out) backwards; }
 [data-motion=on] .reveal :is(.skill-grid, .timeline ol, .profiles) > * { animation: in-view .7s var(--ease-out) backwards; }
 [data-motion=on] .reveal :is(.skill-grid, .timeline ol, .profiles) > :nth-child(2) { animation-delay: .1s; }
 [data-motion=on] .reveal :is(.skill-grid, .timeline ol, .profiles) > :nth-child(3) { animation-delay: .2s; }

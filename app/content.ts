@@ -7,6 +7,7 @@ export const profile = {
   aim: ["I’m an aspiring", "AI/ML engineer", "building tools that make everyday work easier."],
   location: "Vadodara, India",
   portrait: "/profile.webp",
+  campus: { src: "/parul-university.webp", alt: "Main entrance to Parul University in Vadodara" },
   email: "rishurajan102030@gmail.com",
   resume: "/Rishu-Rajan-Resume.pdf",
   navigation: ["Home", "About", "Work", "Skills", "Journey", "Contact"],
