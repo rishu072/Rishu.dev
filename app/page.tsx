@@ -4,7 +4,6 @@ import { Icon, Mark } from "./icons"
 import { Portrait } from "./portrait"
 import { ProjectArt } from "./art"
 import { Header, CopyEmail, Reveal, Decode } from "./interactive"
-import { Wave } from "./wave"
 
 const external = { target: "_blank", rel: "noopener noreferrer" }
 
@@ -46,7 +45,6 @@ function About() {
         </div>
         <figure className="campus">
           <Image {...p.campus} width={1057} height={345} />
-          <Wave />
         </figure>
       </div>
       <div className="story">{p.about.map(line => <p key={line}>{line}</p>)}</div>
